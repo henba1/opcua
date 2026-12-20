@@ -90,7 +90,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [depot-ubuntu-24.04, depot-windows-2025-4]
+        os: [ubuntu-24.04, windows-2025]
         go: ["1.23.x", "1.24.x"]
 
     steps:
@@ -135,10 +135,10 @@ jobs:
       matrix:
         include:
           - name: linux/386
-            runner: depot-ubuntu-24.04
+            runner: ubuntu-24.04
             target: test-386
           - name: linux/arm64
-            runner: depot-ubuntu-24.04-arm
+            runner: ubuntu-24.04-arm
             target: test conformance
 
     steps:
@@ -167,7 +167,7 @@ jobs:
     if: >-
       needs.detect-changes.outputs.all == 'true' ||
       (needs.detect-changes.outputs.code == 'true' && needs.detect-changes.outputs.armv7 == 'true')
-    runs-on: depot-ubuntu-24.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
 
     steps:
